@@ -233,7 +233,7 @@ mark {
 
 /* ---------- Responsive ---------- */
 @media (max-width: 860px) {
-  .project-body { grid-template-columns: 1fr; gap: 24px; }
+  .project-body { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .skills { grid-template-columns: 1fr 1fr; }
   .creds { grid-template-columns: 1fr; }
   .timeline > li { grid-template-columns: 1fr; gap: 6px; }
@@ -250,6 +250,11 @@ mark {
   .stats { grid-template-columns: 1fr; gap: 6px; }
   .skills { grid-template-columns: 1fr; }
   .code { font-size: 12px; }
+}
+@media (max-width: 400px) {
+  .brand { font-size: 13.5px; }
+  .nav nav a { margin-left: 10px; font-size: 13px; }
+  .nav nav a.opt { display: none; }
 }
 
 /* Project summary line and links */

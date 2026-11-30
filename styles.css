@@ -262,3 +262,11 @@ mark {
 .story > h4:first-child { margin-top: 0; }
 .links { display: flex; flex-wrap: wrap; gap: 6px 16px; }
 .links .link { margin-top: 0; }
+
+/* Project screenshots */
+.shot { margin: 4px 0 28px; }
+.shot img {
+  display: block; width: 100%; height: auto; border-radius: var(--radius);
+  border: 1px solid var(--line); box-shadow: 0 12px 32px -18px rgba(0,0,0,.35);
+}
+.shot figcaption { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-top: 8px; }

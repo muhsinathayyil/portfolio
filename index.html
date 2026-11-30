@@ -172,8 +172,15 @@
               <li><b>Analytics.</b> SQL analysis and a Power BI dashboard of production against sales by
                 product, branch and category.</li>
               <li><b>Forecasting.</b> Baselines first (same weekday in past weeks, 7-day rolling mean),
-                then a Random Forest on lag features, evaluated by MAE on a chronological holdout.</li>
+                then a Random Forest on lag features, evaluated by MAE on a 21-day chronological holdout.</li>
+              <li><b>Preparation planning.</b> Forecasts become next-day preparation quantities with a
+                safety buffer, plus ingredient needs checked against stock through the recipe table.</li>
             </ul>
+            <h4>result</h4>
+            <p>A four-weekday average matched the Random Forest (MAE 5.59 units for both), so the
+              planner uses the simpler model a café manager can understand. Simulating 0–15% buffers
+              showed the real trade-off: each extra 5% cut shortages by about a quarter but added
+              roughly 500 leftover units over three weeks.</p>
             <p class="note">A leftover isn't automatically waste. Redefining that metric changed the
               data model, the simulation and how the forecasts are judged.</p>
           </div>
@@ -181,11 +188,9 @@
             <h4>stack</h4>
             <p class="chips"><span>Python</span><span>pandas</span><span>scikit-learn</span><span>SQLite</span><span>SQL</span><span>Power BI</span></p>
             <h4>next</h4>
-            <p>Preparation recommendations, evaluation of safety buffers, and an automated daily brief.</p>
-            <!-- TODO: uncomment once the repo is public
+            <p>Per-category buffers and an automated morning brief for café managers.</p>
             <h4>see it</h4>
-            <p class="links"><a class="link" href="https://github.com/muhsinathayyil/WasteWise-AI">Code on GitHub</a></p>
-            -->
+            <p class="links"><a class="link" href="https://github.com/muhsinathayyil/WasteWise-AI" target="_blank" rel="noopener">Code and results on GitHub →</a></p>
           </aside>
         </div>
       </article>

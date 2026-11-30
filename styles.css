@@ -270,3 +270,5 @@ mark {
   border: 1px solid var(--line); box-shadow: 0 12px 32px -18px rgba(0,0,0,.35);
 }
 .shot figcaption { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-top: 8px; }
+.shots-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 700px) { .shots-2 { grid-template-columns: 1fr; gap: 0; } }

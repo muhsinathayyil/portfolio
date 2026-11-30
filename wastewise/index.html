@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WasteWise demo</title>
+  <meta name="description" content="WasteWise: demand forecasting and preparation planning for cafés. Interactive demo on synthetic data.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <div class="logo"><span class="mark" aria-hidden="true">◐</span> WasteWise</div>
+      <label class="branch">
+        <span>Branch</span>
+        <select id="branch"></select>
+      </label>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="plan" aria-selected="true">Tomorrow's plan</button>
+      <button role="tab" data-tab="accuracy" aria-selected="false">Forecast check</button>
+      <button role="tab" data-tab="buffer" aria-selected="false">Buffer simulator</button>
+      <button role="tab" data-tab="history" aria-selected="false">Branch history</button>
+    </nav>
+  </header>
+
+  <div class="notice">Synthetic data for a demo café group · ongoing project · all numbers calculated in Python</div>
+
+  <main>
+    <!-- TOMORROW'S PLAN -->
+    <section id="tab-plan" class="panel">
+      <div class="panel-head">
+        <div>
+          <p class="kicker" id="plan-date"></p>
+          <h1>What to prepare tomorrow</h1>
+          <p class="sub">Forecast from the last four matching weekdays. Pre-prepared items get a safety buffer;
+            drinks are made to order, so they only count towards ingredients.</p>
+        </div>
+        <div class="kpis" id="plan-kpis"></div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h2>Preparation list</h2>
+          <table class="table" id="plan-table"></table>
+        </div>
+        <div class="card">
+          <h2>Ingredients needed vs stock</h2>
+          <table class="table" id="ing-table"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORECAST CHECK -->
+    <section id="tab-accuracy" class="panel" hidden>
+      <div class="panel-head">
+        <div>
+          <p class="kicker" id="acc-period"></p>
+          <h1>How good are the forecasts?</h1>
+          <p class="sub">Each method predicts the next day using only earlier data. Scored on the last 21 days,
+            which the Random Forest never saw while training.</p>
+        </div>
+      </div>
+      <div class="methods" id="method-cards"></div>
+      <div class="card">
+        <div class="card-head">
+          <h2>Demand vs forecast</h2>
+          <div class="controls">
+            <select id="acc-item" aria-label="Menu item"></select>
+            <select id="acc-method" aria-label="Forecast method"></select>
+          </div>
+        </div>
+        <div class="chart"><canvas id="acc-chart"></canvas></div>
+      </div>
+    </section>
+
+    <!-- BUFFER SIMULATOR -->
+    <section id="tab-buffer" class="panel" hidden>
+      <div class="panel-head">
+        <div>
+          <p class="kicker">Pre-prepared items · test period</p>
+          <h1>Leftovers or sell-outs?</h1>
+          <p class="sub">Prepare the forecast plus a buffer, and see what would have happened over the test days.
+            More buffer means fewer customers turned away, but more left over.</p>
+        </div>
+      </div>
+      <div class="card sim">
+        <div class="sim-controls">
+          <label>Method
+            <select id="sim-method"></select>
+          </label>
+          <label>Scope
+            <select id="sim-scope">
+              <option value="branch">This branch</option>
+              <option value="all">All branches</option>
+            </select>
+          </label>
+          <label class="slider">Safety buffer <output id="sim-buf-out">10%</output>
+            <input type="range" id="sim-buf" min="0" max="25" step="1" value="10">
+          </label>
+        </div>
+        <div class="sim-result" id="sim-result"></div>
+      </div>
+      <div class="card">
+        <h2>The trade-off across buffers</h2>
+        <div class="chart"><canvas id="sim-chart"></canvas></div>
+      </div>
+    </section>
+
+    <!-- BRANCH HISTORY -->
+    <section id="tab-history" class="panel" hidden>
+      <div class="panel-head">
+        <div>
+          <p class="kicker">1 Jul – 28 Sep 2026</p>
+          <h1>Where the leftovers come from</h1>
+          <p class="sub">Leftover isn't the same as waste, but it shows where preparation drifts from demand.
+            Shortages are customers who wanted an item after it sold out.</p>
+        </div>
+        <div class="kpis" id="hist-kpis"></div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h2>By category</h2>
+          <table class="table" id="hist-table"></table>
+        </div>
+        <div class="card">
+          <h2>Daily leftovers and shortages</h2>
+          <div class="chart"><canvas id="hist-chart"></canvas></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>WasteWise · <a href="https://github.com/muhsinathayyil/WasteWise-AI" target="_blank" rel="noopener">code and method on GitHub</a></span>
+    <span>Built by <a href="/">Muhsina Thayyil</a></span>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

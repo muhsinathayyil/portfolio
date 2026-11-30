@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Muhsina Thayyil</title>
+  <meta name="description" content="Muhsina Thayyil, data and AI analytics specialist in Abu Dhabi. Projects in race strategy, forecasting and business intelligence.">
+  <meta name="theme-color" content="#ffc017">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#top"><span class="dot"></span>muhsina.dev</a>
+      <nav>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <p class="prompt" aria-label="whoami: Muhsina Thayyil, data and AI analytics, Abu Dhabi">
+        <span class="caret">&gt;</span> <span id="typed" data-text="whoami"></span><span class="cursor"></span>
+        <span class="out" id="typed-out">muhsina thayyil · data &amp; AI analytics · abu dhabi</span>
+      </p>
+      <h1 class="reveal">I turn messy data into <mark>clear decisions</mark>.</h1>
+      <!-- TODO: change anything here that doesn't sound like you -->
+      <p class="lede reveal">
+        I like working with real business data, the messy kind that lives in two different
+        systems and never quite matches. Most of what I build helps someone decide what to do
+        next: when to pit, how much stock to grow, how much food to make tomorrow.
+      </p>
+      <div class="hero-actions reveal">
+        <a class="btn primary" href="#projects">See my work →</a>
+        <a class="btn" href="#contact">Say hello</a>
+      </div>
+      <ul class="stats">
+        <li class="reveal"><strong data-count="1" data-suffix="st">1st</strong><span>place, Airia AI Agent Hackathon</span></li>
+        <li class="reveal"><strong data-count="8" data-suffix="+">8+</strong><span>enterprise client accounts on one BI reporting view</span></li>
+        <li class="reveal"><strong data-count="60" data-prefix="~" data-suffix="%">~60%</strong><span>less time to prepare a Statement of Work</span></li>
+      </ul>
+    </section>
+
+    <section id="projects" class="section">
+      <p class="label">~/projects</p>
+      <h2 class="section-title">Selected work</h2>
+
+      <!-- 1. F1 STRATEGY AGENT (featured) -->
+      <article class="project featured reveal">
+        <div class="project-head">
+          <p class="tag">1st place · Airia AI Agent Hackathon</p>
+          <h3><span class="num">01</span>RaceIQ: an AI race strategy agent for Formula 1</h3>
+          <p class="summary">A multi-stage LLM pipeline that turns changing race conditions into pit-stop and tyre
+            recommendations a strategist can act on in seconds.</p>
+        </div>
+        <!-- TODO: add the hackathon demo video or a screenshot: assets/f1.mp4 / assets/f1.png -->
+        <div class="project-body">
+          <div class="story">
+            <h4>problem</h4>
+            <p>Race strategy decisions are made under pressure with shifting inputs: rain timing,
+              falling track temperature, tyre degradation and rival pit stops. The goal was decision
+              support that reasons over those inputs and explains its call.</p>
+            <h4>approach</h4>
+            <ul>
+              <li><b>Condition extraction.</b> An LLM stage parses free-text race and weather reports
+                into a structured JSON state (rain expected, laps until rain, track temperature trend,
+                grip).</li>
+              <li><b>Strategy reasoning.</b> A second stage consumes that state and evaluates tyre
+                compound, pit window, undercut versus overcut, tyre and brake management, and
+                weather risk, returning a primary call plus an alternative.</li>
+              <li><b>Decision dashboard.</b> A third stage renders the recommendation as a visual
+                summary rather than free text.</li>
+              <li>Stages are chained with structured outputs as the contract between them, and
+                orchestrated in Airia on GPT-4.1.</li>
+            </ul>
+            <div class="code" role="img" aria-label="Example of data passing through the three stages">
+              <div class="code-bar"><i></i><i></i><i></i></div>
+<pre><span class="ln c" style="--i:0">// example: how data flows between the three stages</span>
+<span class="ln" style="--i:1"><span class="k">stage_1</span>  extract   → {<span class="s">"rain_expected"</span>: true, <span class="s">"laps_until_rain"</span>: 10}</span>
+<span class="ln" style="--i:2"><span class="k">stage_2</span>  strategy  → {<span class="s">"pit_window"</span>: <span class="s">"laps 24-28"</span>, <span class="s">"tyre"</span>: <span class="s">"intermediate"</span>}</span>
+<span class="ln" style="--i:3"><span class="k">stage_3</span>  render    → dashboard(strategy)</span></pre>
+            </div>
+            <h4>outcome</h4>
+            <p>Built end to end in about two hours by a team of four, and won first place.</p>
+          </div>
+          <aside class="meta">
+            <h4>stack</h4>
+            <p class="chips"><span>Airia</span><span>GPT-4.1</span><span>LLM orchestration</span><span>Structured outputs</span><span>Prompt engineering</span></p>
+            <h4>team</h4>
+            <p>Team of four.</p>
+            <!-- TODO: uncomment when ready
+            <h4>see it</h4>
+            <p class="links"><a class="link" href="assets/f1.mp4">Watch the demo</a></p>
+            -->
+          </aside>
+        </div>
+      </article>
+
+      <!-- 2. GARDEN CREW -->
+      <article class="project reveal">
+        <div class="project-head">
+          <p class="tag">Business solution</p>
+          <h3><span class="num">02</span>Garden Crew: sales, inventory and demand planning for a plant nursery</h3>
+          <p class="summary">A decision-support app that consolidates sales data into one verified view,
+            then forecasts demand and how much of each plant to grow.</p>
+        </div>
+        <!-- TODO: add a screenshot from the demo version: assets/gardencrew.png -->
+        <div class="project-body">
+          <div class="story">
+            <h4>problem</h4>
+            <p>Monthly reporting was assembled by hand from separate data sources, product names were
+              inconsistent between them, and growing decisions depended on guesswork rather than
+              sales history.</p>
+            <h4>what I built</h4>
+            <ul>
+              <li><b>Data pipeline.</b> Automated API ingestion plus spreadsheet imports, normalised
+                into a single SQLite data model.</li>
+              <li><b>Product matching.</b> Fuzzy matching of item names across sources with a
+                human-in-the-loop confirmation step. Size variants are never merged.</li>
+              <li><b>Reconciliation.</b> Totals checked line by line against the business's own
+                reports, with every remaining difference traced to its source.</li>
+              <li><b>Inventory analytics.</b> Low-stock alerts, slow movers with no sale in 90 days,
+                and overstock detection.</li>
+              <li><b>Forecasting.</b> Six-month demand forecast per plant, converted into
+                recommended growing quantities.</li>
+              <li><b>Reporting.</b> One-click monthly reports exported to PDF and Excel.</li>
+            </ul>
+            <p class="note">Most of the value came from data quality: once the numbers matched the
+              business's own reports, the forecasts became something they could trust.</p>
+          </div>
+          <aside class="meta">
+            <h4>stack</h4>
+            <p class="chips"><span>Python</span><span>pandas</span><span>SQLite</span><span>Streamlit</span><span>REST APIs</span><span>Forecasting</span></p>
+            <h4>delivery</h4>
+            <p>Deployed on site and handed over to the client.</p>
+            <!-- TODO: uncomment when the demo version (sample data) is live
+            <h4>see it</h4>
+            <p class="links"><a class="link" href="#">Try the demo</a></p>
+            -->
+          </aside>
+        </div>
+      </article>
+
+      <!-- 3. WASTEWISE -->
+      <article class="project reveal">
+        <div class="project-head">
+          <p class="tag">Ongoing project · Synthetic data</p>
+          <h3><span class="num">03</span>WasteWise: demand forecasting to cut café food waste</h3>
+          <p class="summary">Forecasts daily demand per product and branch, and recommends how much to
+            prepare so cafés waste less without running out.</p>
+        </div>
+        <!-- TODO: add a Power BI dashboard screenshot: assets/wastewise.png -->
+        <div class="project-body">
+          <div class="story">
+            <h4>problem</h4>
+            <p>Cafés decide every morning how much to prepare. Overproduce and food is left over;
+              underproduce and sales are lost. Recorded sales alone hide that second cost.</p>
+            <h4>what I built</h4>
+            <ul>
+              <li><b>Data model.</b> Relational SQLite schema for branches, menu items, orders,
+                production, recipes and inventory, populated with a reproducible simulation of five
+                branches, 50 items and 90 days (83,943 orders).</li>
+              <li><b>Demand-first simulation.</b> Customer demand is generated first, and sales are
+                capped by what was prepared. That separates leftovers from missed sales, and treats
+                made-to-order drinks differently from pre-baked goods.</li>
+              <li><b>Analytics.</b> SQL analysis and a Power BI dashboard of production against sales by
+                product, branch and category.</li>
+              <li><b>Forecasting.</b> Baselines first (same weekday in past weeks, 7-day rolling mean),
+                then a Random Forest on lag features, evaluated by MAE on a chronological holdout.</li>
+            </ul>
+            <p class="note">A leftover isn't automatically waste. Redefining that metric changed the
+              data model, the simulation and how the forecasts are judged.</p>
+          </div>
+          <aside class="meta">
+            <h4>stack</h4>
+            <p class="chips"><span>Python</span><span>pandas</span><span>scikit-learn</span><span>SQLite</span><span>SQL</span><span>Power BI</span></p>
+            <h4>next</h4>
+            <p>Preparation recommendations, evaluation of safety buffers, and an automated daily brief.</p>
+            <!-- TODO: uncomment once the repo is public
+            <h4>see it</h4>
+            <p class="links"><a class="link" href="https://github.com/muhsinathayyil/WasteWise-AI">Code on GitHub</a></p>
+            -->
+          </aside>
+        </div>
+      </article>
+
+      <!-- 4. MYOS -->
+      <article class="project reveal">
+        <div class="project-head">
+          <p class="tag">Collaborative hackathon project · HealthX Ajyal</p>
+          <h3><span class="num">04</span>MYOS: voice-driven data capture and sample tracking for fertility clinics</h3>
+          <p class="summary">Clinic staff speak a form instead of typing it, and every frozen sample can
+            be followed from pickup to arrival.</p>
+        </div>
+        <!-- TODO: add a screenshot: assets/myos.png -->
+        <div class="project-body">
+          <div class="story">
+            <h4>what I owned</h4>
+            <ul>
+              <li><b>Voice-to-form pipeline.</b> Speech-to-text with ElevenLabs Scribe, falling back to
+                Groq Whisper. An LLM (Llama 3.3 70B on Groq) maps the transcript to form fields, and
+                the result is schema-validated with Zod. API keys stay server-side.</li>
+              <li><b>Error handling for speech.</b> Misheard values are corrected using each field's
+                expected format. Spoken dates are parsed into date-time fields, with a prompt for any
+                missing time. Empty or invalid fields are flagged after review, with one-click
+                suggestions.</li>
+              <li><b>Journey Calendar.</b> Combines chain-of-custody records with live courier GPS to
+                show each sample's milestones, and computes journey metrics that are stored for the
+                team's WhatsApp agent.</li>
+              <li><b>Route replay</b> of each courier journey on a map.</li>
+              <li><b>Role-based views</b> for clinic staff and patients, including a patient view of
+                treatments, signed documents and leaflets, all on Supabase.</li>
+              <li><b>Integration.</b> Ran the web app and the team's Python GPS and cryo services
+                together as one deployable demo.</li>
+            </ul>
+          </div>
+          <aside class="meta">
+            <h4>stack</h4>
+            <p class="chips"><span>React</span><span>TypeScript</span><span>Supabase</span><span>ElevenLabs</span><span>Groq</span><span>Zod</span><span>Python</span></p>
+            <h4>format</h4>
+            <p>Three-day hackathon, built with a team.</p>
+            <!-- TODO: uncomment once the team agrees and the demo includes this work
+            <h4>see it</h4>
+            <p class="links"><a class="link" href="https://myosfertility.lovable.app">Open the demo</a></p>
+            -->
+          </aside>
+        </div>
+      </article>
+    </section>
+
+    <section id="experience" class="section">
+      <p class="label">~/experience</p>
+      <h2 class="section-title">Where I've worked</h2>
+      <ol class="timeline">
+        <li class="reveal">
+          <p class="when">Sep 2024 – May 2026</p>
+          <div>
+            <h3>Data &amp; Quality Assurance Analyst</h3>
+            <p class="where">The Applied AI Company (AAICO), Abu Dhabi</p>
+            <ul>
+              <li>Built one reporting view across healthcare document operations for 8+ enterprise client accounts.</li>
+              <li>Made a reusable Statement of Work workflow that cut preparation time by about 60%.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="reveal">
+          <p class="when">May 2023 – Aug 2024</p>
+          <div>
+            <h3>ML Analyst</h3>
+            <p class="where">The Applied AI Company (AAICO), Abu Dhabi</p>
+            <ul>
+              <li>Evaluated AI-generated healthcare summaries against their source documents for accuracy and completeness, work I carried on until May 2026.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="reveal">
+          <p class="when">May 2021 – Aug 2022</p>
+          <div>
+            <h3>Data Analyst</h3>
+            <p class="where">Light Tower Illuminations, UAE</p>
+          </div>
+        </li>
+        <li class="reveal">
+          <p class="when">Jun 2019 – Jan 2020</p>
+          <div>
+            <h3>Web Designer &amp; Content Writer</h3>
+            <p class="where">TechByHeart Technologies, India</p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="creds">
+        <div class="reveal">
+          <h4>education</h4>
+          <p>B.Tech, Electronics &amp; Communication Engineering<br>University of Calicut, 2014 – 2018</p>
+        </div>
+        <div class="reveal">
+          <h4>certifications</h4>
+          <p>Microsoft Azure AI Fundamentals (AI-900)<br>Google Data Analytics Professional Certificate<br>Power BI Desktop (LinkedIn Learning)<br>Fundamentals of Digital Marketing (Google)</p>
+        </div>
+        <div class="reveal">
+          <h4>languages</h4>
+          <p>English, Malayalam<br>Arabic (reading and writing)</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section">
+      <p class="label">~/toolkit</p>
+      <h2 class="section-title">What I use</h2>
+      <div class="skills">
+        <div class="reveal"><h4>Data &amp; BI</h4><p>Python, pandas, SQL, SQLite, Power BI, DAX, Power Query, AWS QuickSight, Excel</p></div>
+        <div class="reveal"><h4>Forecasting</h4><p>scikit-learn, and always checking against a simple baseline first</p></div>
+        <div class="reveal"><h4>AI</h4><p>LLM APIs, AI agents (Airia, CrewAI), evaluating AI output, speech-to-text</p></div>
+        <div class="reveal"><h4>Automation &amp; apps</h4><p>n8n, Zapier, Qwilr, Streamlit, React, Supabase</p></div>
+      </div>
+    </section>
+
+    <section id="contact" class="section contact">
+      <p class="label">~/contact</p>
+      <h2 class="section-title">Got a good problem? <mark class="reveal">Let's talk.</mark></h2>
+      <p>I'm looking for data and AI roles, and I'm always happy to talk about a good problem.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="mailto:muhsimuhammed6310@gmail.com">Email me</a>
+        <a class="btn" href="https://www.linkedin.com/in/muhsina-thayyil" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/muhsinathayyil" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© 2026 Muhsina Thayyil</span>
+    <span>built with care, and a lot of yellow</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

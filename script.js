@@ -56,3 +56,20 @@
   }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
   targets.forEach(function (el) { io.observe(el); });
 })();
+
+// Videos recorded in the browser don't store their length, so the scrubber can't seek.
+// Jump to the end once to make the browser work the length out, then come back.
+(function () {
+  document.querySelectorAll("video").forEach(function (v) {
+    v.addEventListener("loadedmetadata", function () {
+      if (v.duration !== Infinity) return;
+      var t = v.currentTime;
+      v.addEventListener("durationchange", function back() {
+        if (v.duration === Infinity) return;
+        v.removeEventListener("durationchange", back);
+        v.currentTime = t;
+      });
+      v.currentTime = 1e101;
+    });
+  });
+})();

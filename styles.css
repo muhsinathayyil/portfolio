@@ -272,3 +272,7 @@ mark {
 .shot figcaption { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-top: 8px; }
 .shots-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 @media (max-width: 700px) { .shots-2 { grid-template-columns: 1fr; gap: 0; } }
+.shot video {
+  display: block; width: 100%; height: auto; border-radius: var(--radius);
+  border: 1px solid var(--line); background: #000; box-shadow: 0 12px 32px -18px rgba(0,0,0,.35);
+}

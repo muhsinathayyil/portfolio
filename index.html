@@ -54,50 +54,63 @@
       <!-- 1. F1 STRATEGY AGENT (featured) -->
       <article class="project featured reveal">
         <div class="project-head">
-          <p class="tag">1st place · Airia AI Agent Hackathon</p>
+          <p class="tag">1st place · Airia AI Agent Hackathon · now on real race data</p>
           <h3><span class="num">01</span>RaceIQ: an AI race strategy agent for Formula 1</h3>
-          <p class="summary">A multi-stage LLM pipeline that turns changing race conditions into pit-stop and tyre
-            recommendations a strategist can act on in seconds.</p>
+          <p class="summary">Replay any 2024 race lap by lap, see every team's tyre strategy, get a data-driven
+            pit window, and ask an AI strategist that answers only with numbers its tools computed
+            and cites the FIA rule it relied on.</p>
         </div>
-        <!-- TODO: add the hackathon demo video or a screenshot: assets/f1.mp4 / assets/f1.png -->
+        <figure class="shot">
+          <img src="assets/raceiq-app.png" width="1440" height="950" loading="lazy"
+               alt="RaceIQ Lite app: Abu Dhabi 2024 running order after lap 15 and lap-time chart for Norris, Sainz and Leclerc">
+          <figcaption>The live app replaying the 2024 Abu Dhabi Grand Prix, using real timing data from the OpenF1 API.</figcaption>
+        </figure>
         <div class="project-body">
           <div class="story">
             <h4>problem</h4>
-            <p>Race strategy decisions are made under pressure with shifting inputs: rain timing,
-              falling track temperature, tyre degradation and rival pit stops. The goal was decision
-              support that reasons over those inputs and explains its call.</p>
+            <p>Race strategy decisions are made under pressure with shifting inputs: tyre wear, the
+              time a pit stop costs, Safety Cars and the rules. Generic AI answers sound confident but
+              make numbers up. The goal was decision support that reasons over measured data and
+              shows its working.</p>
+            <h4>from hackathon to real data</h4>
+            <p>The hackathon version chained three GPT-4.1 steps in Airia on hand-typed inputs. RaceIQ Lite
+              rebuilds it in Python on real 2024 timing data, with a proper agent instead of a fixed chain.</p>
             <h4>approach</h4>
             <ul>
-              <li><b>Condition extraction.</b> An LLM stage parses free-text race and weather reports
-                into a structured JSON state (rain expected, laps until rain, track temperature trend,
-                grip).</li>
-              <li><b>Strategy reasoning.</b> A second stage consumes that state and evaluates tyre
-                compound, pit window, undercut versus overcut, tyre and brake management, and
-                weather risk, returning a primary call plus an alternative.</li>
-              <li><b>Decision dashboard.</b> A third stage renders the recommendation as a visual
-                summary rather than free text.</li>
-              <li>Stages are chained with structured outputs as the contract between them, and
-                orchestrated in Airia on GPT-4.1.</li>
+              <li><b>Data pipeline.</b> Pulls laps, stints, pit stops, weather and race-control messages
+                from the OpenF1 REST API, flags pit and Safety Car laps, and loads clean tables into
+                SQLite, with eight data-quality checks after every load.</li>
+              <li><b>Strategy model.</b> Fuel-corrected tyre degradation per compound, pit-stop time loss
+                from in-laps and out-laps, and a pit-window function that finds the stop lap with the
+                lowest total race time. Covered by unit tests.</li>
+              <li><b>Rules search (RAG).</b> The FIA Sporting Regulations are split by article, so answers
+                cite the exact rule, e.g. Art. 30.5 m) on using two dry compounds.</li>
+              <li><b>Agent.</b> A hand-written tool-calling loop on Azure OpenAI with structured (Pydantic)
+                answers. Every number in a reply is checked against the tool results before it is shown.</li>
             </ul>
-            <div class="code" role="img" aria-label="Example of data passing through the three stages">
+            <div class="code" role="img" aria-label="Example of the agent answering a pit-stop question with a tool">
               <div class="code-bar"><i></i><i></i><i></i></div>
-<pre><span class="ln c" style="--i:0">// example: how data flows between the three stages</span>
-<span class="ln" style="--i:1"><span class="k">stage_1</span>  extract   → {<span class="s">"rain_expected"</span>: true, <span class="s">"laps_until_rain"</span>: 10}</span>
-<span class="ln" style="--i:2"><span class="k">stage_2</span>  strategy  → {<span class="s">"pit_window"</span>: <span class="s">"laps 24-28"</span>, <span class="s">"tyre"</span>: <span class="s">"intermediate"</span>}</span>
-<span class="ln" style="--i:3"><span class="k">stage_3</span>  render    → dashboard(strategy)</span></pre>
+<pre><span class="ln c" style="--i:0">// Abu Dhabi 2024, Norris, lap 15</span>
+<span class="ln" style="--i:1"><span class="k">ask</span>        → <span class="s">"When should Norris pit?"</span></span>
+<span class="ln" style="--i:2"><span class="k">tool</span>       → pit_window(race=<span class="s">"Abu Dhabi"</span>, driver=<span class="s">"NOR"</span>, lap=15)</span>
+<span class="ln" style="--i:3"><span class="k">result</span>     → {<span class="s">"window"</span>: <span class="s">"laps 20-26"</span>, <span class="s">"tyre"</span>: <span class="s">"HARD"</span>, <span class="s">"pit_loss_s"</span>: 24.1}</span>
+<span class="ln" style="--i:4"><span class="k">real race</span>  → Norris pitted on lap 26 and won</span></pre>
             </div>
             <h4>outcome</h4>
-            <p>Built end to end in about two hours by a team of four, and won first place.</p>
+            <p>The hackathon version won first place, built in about two hours by a team of four. RaceIQ Lite
+              is live: 6 races, 48 data checks with no failures, 18 passing tests, and 10/10 on its
+              evaluation set for tool choice, grounding and correctness.</p>
           </div>
           <aside class="meta">
             <h4>stack</h4>
-            <p class="chips"><span>Airia</span><span>GPT-4.1</span><span>LLM orchestration</span><span>Structured outputs</span><span>Prompt engineering</span></p>
-            <h4>team</h4>
-            <p>Team of four.</p>
-            <!-- TODO: uncomment when ready
+            <p class="chips"><span>Python</span><span>pandas</span><span>SQL</span><span>REST APIs</span><span>Azure OpenAI</span><span>Tool calling</span><span>RAG</span><span>Pydantic</span><span>pytest</span><span>Streamlit</span></p>
+            <h4>hackathon</h4>
+            <p>Airia, GPT-4.1. Team of four.</p>
             <h4>see it</h4>
-            <p class="links"><a class="link" href="assets/f1.mp4">Watch the demo</a></p>
-            -->
+            <p class="links">
+              <a class="link" href="https://raceiq-eg2c4yjccfu7mvc9kj8eex.streamlit.app/" target="_blank" rel="noopener">Try the live app →</a>
+              <a class="link" href="https://github.com/muhsinathayyil/raceiq" target="_blank" rel="noopener">Code on GitHub →</a>
+            </p>
           </aside>
         </div>
       </article>
